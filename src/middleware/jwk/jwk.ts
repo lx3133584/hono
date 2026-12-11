@@ -14,6 +14,11 @@ import type { AsymmetricAlgorithm } from '../../utils/jwt/jwa'
 import type { HonoJsonWebKey } from '../../utils/jwt/jws'
 import type { VerifyOptions } from '../../utils/jwt/jwt'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type JwkVariables<T = any> = {
+  jwtPayload: T
+}
+
 /**
  * JWK Auth Middleware for Hono.
  *

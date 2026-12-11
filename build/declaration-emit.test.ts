@@ -48,4 +48,12 @@ describe('published declarations', () => {
     expect(result.stdout + result.stderr).toBe('')
     expect(result.status).toBe(0)
   })
+
+  it('apply the jwk module augmentation without importing jwt', { timeout: 30_000 }, () => {
+    const result = compileFixture('module-augmentation-jwk')
+    // `hono/jwk` sets `jwtPayload` itself; its augmentation must reach `hono`
+    // even when the consumer does not import `hono/jwt` (which also augments it).
+    expect(result.stdout + result.stderr).toBe('')
+    expect(result.status).toBe(0)
+  })
 })
